@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10101b">
+  <meta name="description" content="Chatbox hỗ trợ và giải đáp các câu hỏi thường gặp về Lumia Creative AI.">
+  <title>Trợ giúp Lumia - Lumia Creative AI</title>
+  <link rel="icon" href="xata.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #10101b;
+      --surface: #181824;
+      --surface-light: #20202e;
+      --text: #f7f5ff;
+      --muted: #a3a1b5;
+      --purple: #a78bfa;
+      --line: rgba(255, 255, 255, .1);
+      --gradient: linear-gradient(110deg, #a78bfa 3%, #e8a4df 55%, #ffc99b 100%);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 75% 8%, rgba(119, 86, 196, .17), transparent 34%),
+        var(--bg);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    .container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .header { border-bottom: 1px solid rgba(255,255,255,.07); background: rgba(16,16,27,.75); }
+    .nav { display: flex; min-height: 72px; align-items: center; justify-content: space-between; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-family: Manrope, sans-serif; font-size: 1.1rem; font-weight: 800; letter-spacing: -.04em; }
+    .brand-mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 12px; background: var(--gradient); color: #171320; }
+    .gradient-text { color: transparent; background: var(--gradient); -webkit-background-clip: text; background-clip: text; }
+    .back-link { color: #d0cdda; font-size: .9rem; transition: color .2s ease; }
+    .back-link:hover { color: white; }
+    main { padding: 54px 0 70px; }
+    .page-heading { max-width: 700px; margin: 0 auto 34px; text-align: center; }
+    .eyebrow { color: #d3baff; font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { margin: 12px 0; font-family: Manrope, sans-serif; font-size: clamp(2rem, 5vw, 3.3rem); letter-spacing: -.06em; line-height: 1.12; }
+    .page-heading p { margin: 0; color: var(--muted); }
+    .support-layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); align-items: start; gap: 20px; }
+    .faq-panel, .chat-panel { overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: rgba(24,24,36,.9); }
+    .faq-panel { padding: 22px; }
+    .faq-panel h2 { margin: 0 0 5px; font-family: Manrope, sans-serif; font-size: 1rem; }
+    .faq-panel > p { margin: 0 0 16px; color: var(--muted); font-size: .8rem; }
+    .faq-list { display: grid; gap: 8px; }
+    .faq-question { width: 100%; padding: 10px 12px; border: 1px solid transparent; border-radius: 11px; background: rgba(255,255,255,.035); color: #dfdce9; text-align: left; font-size: .82rem; cursor: pointer; transition: border-color .2s ease, background .2s ease; }
+    .faq-question:hover, .faq-question:focus-visible { border-color: rgba(200,170,255,.38); background: rgba(167,139,250,.1); outline: none; }
+    .chat-panel { display: flex; min-height: 590px; flex-direction: column; }
+    .chat-header { display: flex; align-items: center; gap: 12px; padding: 17px 20px; border-bottom: 1px solid var(--line); }
+    .bot-avatar { display: grid; width: 40px; height: 40px; flex: 0 0 auto; place-items: center; border-radius: 14px; background: linear-gradient(140deg, rgba(184,156,255,.3), rgba(237,155,214,.22)); color: #eadbff; font-size: 1.1rem; }
+    .chat-title strong { display: block; font-size: .9rem; }
+    .chat-title span { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: .73rem; }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #81d8aa; }
+    .messages { display: flex; min-height: 0; flex: 1; flex-direction: column; gap: 14px; padding: 22px; overflow-y: auto; }
+    .message { max-width: min(84%, 570px); padding: 12px 15px; border: 1px solid var(--line); border-radius: 16px; font-size: .88rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .message.bot { align-self: flex-start; border-top-left-radius: 5px; background: var(--surface-light); color: #e8e5f0; }
+    .message.user { align-self: flex-end; border: 0; border-top-right-radius: 5px; background: var(--gradient); color: #211a2c; }
+    .message.thinking { display: flex; min-width: 76px; align-items: center; gap: 9px; color: var(--muted); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .typing-dots { display: inline-flex; align-items: center; gap: 4px; }
+    .typing-dots span { width: 6px; height: 6px; border-radius: 50%; background: #d3baff; animation: typing-bounce 1s ease-in-out infinite; }
+    .typing-dots span:nth-child(2) { animation-delay: .15s; }
+    .typing-dots span:nth-child(3) { animation-delay: .3s; }
+    @keyframes typing-bounce { 0%, 60%, 100% { transform: translateY(0); opacity: .45; } 30% { transform: translateY(-4px); opacity: 1; } }
+    .composer { display: flex; gap: 10px; padding: 15px; border-top: 1px solid var(--line); }
+    .composer input { min-width: 0; flex: 1; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; outline: none; background: #12121d; color: var(--text); font-size: .88rem; }
+    .composer input:focus { border-color: rgba(200,170,255,.6); }
+    .composer input::placeholder { color: #898698; }
+    .send-button { display: grid; width: 47px; flex: 0 0 auto; place-items: center; border: 0; border-radius: 12px; background: var(--gradient); color: #211a2c; font-size: 1.15rem; font-weight: 700; cursor: pointer; }
+    .send-button:hover { filter: brightness(1.08); }
+    .send-button:disabled, .faq-question:disabled, .composer input:disabled { cursor: wait; opacity: .6; }
+    .disclaimer { margin: 10px 0 0; color: #898698; font-size: .72rem; text-align: center; }
+    @media (max-width: 760px) {
+      .container { width: min(100% - 30px, 600px); }
+      main { padding-top: 38px; }
+      .support-layout { grid-template-columns: 1fr; }
+      .faq-panel { order: 2; }
+      .chat-panel { min-height: 500px; }
+      .faq-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 480px) {
+      .faq-panel { padding: 18px; }
+      .faq-list { grid-template-columns: 1fr; }
+      .chat-panel { min-height: 470px; }
+      .messages { padding: 16px; }
+      .message { max-width: 94%; }
+      .composer { padding: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .typing-dots span { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <nav class="nav container" aria-label="Điều hướng">
+      <a class="brand" href="index.html" aria-label="Lumia - về trang chủ">
+        <span class="brand-mark" aria-hidden="true">✳</span><span>Lumia<span class="gradient-text">.</span></span>
+      </a>
+      <a class="back-link" href="index.html">← Về trang chủ</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="page-heading">
+      <span class="eyebrow">Trung tâm hỗ trợ</span>
+      <h1>Bạn cần <span class="gradient-text">giải đáp điều gì?</span></h1>
+      <p>Chọn câu hỏi có sẵn hoặc nhập câu hỏi. Lumia Creative AI sẽ giải đáp cho bạn ngay lập tức.</p>
+    </div>
+
+    <div class="support-layout">
+      <aside class="faq-panel" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Câu hỏi thường gặp</h2>
+        <p>Chọn một câu để xem câu trả lời nhanh.</p>
+        <div class="faq-list" id="faq-list"></div>
+      </aside>
+
+      <section class="chat-panel" aria-label="Chatbox hỗ trợ Lumia">
+        <div class="chat-header">
+          <span class="bot-avatar" aria-hidden="true">✦</span>
+          <div class="chat-title"><strong>Trợ lý Lumia</strong><span><i class="status-dot" aria-hidden="true"></i> Hỗ trợ tự động</span></div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite" aria-relevant="additions">
+          <div class="message bot">Xin chào! Trợ lý ảo của Lumia rất hân hạnh được hỗ trợ bạn tìm hiểu về dịch vụ, chính sách giá và thông tin liên hệ. Bạn đang quan tâm đến nội dung nào nhất?</div>
+        </div>
+        <form class="composer" id="chat-form">
+          <input id="chat-input" type="text" placeholder="Nhập câu hỏi của bạn..." aria-label="Nhập câu hỏi" autocomplete="off" required>
+          <button class="send-button" type="submit" aria-label="Gửi câu hỏi">↑</button>
+        </form>
+      </section>
+    </div>
+    <p class="disclaimer">Đây là phiên bản chat mẫu sử dụng kịch bản trả lời tự động. Mọi tin nhắn của bạn đều được bảo mật và không lưu trữ trên máy chủ.</p>
+  </main>
+
+  <script>
+    const faqItems = [
+      {
+        question: "Lumia Creative AI là gì?",
+        answer: "Lumia Creative AI là nền tảng hỗ trợ sáng tạo nội dung bằng AI, gồm hình ảnh, video, âm nhạc, thiết kế và nội dung.",
+        keywords: ["la gi", "nen tang", "cong cu ai", "lumia creative", "dich vu"]
+      },
+      {
+        question: "Các gói hiện có, giá cả và chức năng từng gói?",
+        answer: "Lumia hiện giới thiệu 5 gói (giá tham khảo): Cơ bản 0đ/mãi mãi — lượt tạo nội dung cơ bản, 3 lượt dùng công cụ mỗi tháng và lưu dự án cá nhân; Cá nhân 399.000đ/tháng — nhiều lượt tạo hơn, công cụ ảnh/video/âm nhạc, tải chất lượng cao và ưu tiên xử lý; Doanh nghiệp 3.000.000đ/tháng — thiết kế quảng cáo, ảnh sản phẩm và video marketing; Giáo dục 299.000đ/tháng — slide, video bài giảng và ảnh minh họa; Điện ảnh 5.000.000đ/tháng — hỗ trợ kịch bản, nhân vật, hình ảnh, phim và hoạt hình. Giá có thể thay đổi theo nhu cầu và phạm vi dự án; hãy liên hệ để được tư vấn chi tiết.",
+        keywords: ["cac goi", "gia ca", "gia tung goi", "chuc nang tung goi", "bang gia", "goi ca nhan", "goi doanh nghiep", "goi giao duc", "goi dien anh", "399.000", "3.000.000", "299.000", "5.000.000"]
+      },
+      {
+        question: "Các quyền lợi khi sử dụng Lumia Creative AI?",
+        answer: "Lumia hướng đến việc giúp bạn biến ý tưởng thành nội dung mà không cần kinh nghiệm thiết kế hay sản xuất. Tùy gói, bạn có thể dùng công cụ tạo ảnh, video, âm nhạc và nội dung; tải sản phẩm chất lượng cao, được ưu tiên xử lý hoặc nhận hỗ trợ sáng tạo theo yêu cầu. Trang giới thiệu dịch vụ cũng cho biết các công cụ luôn sẵn sàng 24/7. Lumia Creative AI luôn đặt lợi ích của khách hàng lên hàng đầu với cam kết bảo mật dữ liệu và quyền sở hữu nội dung.",
+        keywords: ["quyen loi", "loi ich", "duoc gi", "uu tien", "chat luong cao", "ho tro sang tao"]
+      },
+      {
+        question: "Lumia Creative AI có những mặt sản phẩm nào khác không?",
+        answer: "Các lĩnh vực sáng tạo hiện được giới thiệu gồm: ảnh và thiết kế; video và phim; âm nhạc và âm thanh; kịch bản và nội dung. Ngoài ra, Lumia có dịch vụ sáng tạo theo yêu cầu cho doanh nghiệp như chiến dịch hình ảnh, video quảng cáo và nội dung mạng xã hội.",
+        keywords: ["mat san pham", "san pham nao", "linh vuc", "loai san pham", "cong cu", "dich vu sang tao", "ngoai ra"]
+      },
+      {
+        question: "Ưu đãi dành cho học sinh, sinh viên như thế nào?",
+        answer: "Hiện trang Lumia chưa công bố chính sách giảm giá riêng cho học sinh, sinh viên. Gói Giáo dục đang được niêm yết tham khảo 299.000đ/tháng, dành cho nhu cầu tạo học liệu; bạn có thể gửi email shoto@itnbk.edu.vn để hỏi về ưu đãi hiện hành.",
+        keywords: ["hoc sinh", "sinh vien", "uu dai", "giam gia", "khuyen mai", "goi giao duc"]
+      }
+    ];
+
+    const faqList = document.querySelector("#faq-list");
+    const messages = document.querySelector("#messages");
+    const chatForm = document.querySelector("#chat-form");
+    const chatInput = document.querySelector("#chat-input");
+    const sendButton = chatForm.querySelector(".send-button");
+
+    function normalizeText(value) {
+      return value
+        .toLocaleLowerCase("vi")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d")
+        .replace(/[^a-z0-9. ]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function addMessage(text, sender) {
+      const message = document.createElement("div");
+      message.className = `message ${sender}`;
+      message.textContent = text;
+      messages.append(message);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function setPending(isPending) {
+      chatInput.disabled = isPending;
+      sendButton.disabled = isPending;
+      faqList.querySelectorAll("button").forEach((button) => {
+        button.disabled = isPending;
+      });
+    }
+
+    function addThinkingIndicator() {
+      const message = document.createElement("div");
+      message.className = "message bot thinking";
+      message.setAttribute("role", "status");
+
+      const label = document.createElement("span");
+      label.className = "sr-only";
+      label.textContent = "Đang suy nghĩ";
+      message.append(label);
+
+      const dots = document.createElement("span");
+      dots.className = "typing-dots";
+      dots.setAttribute("aria-hidden", "true");
+      for (let index = 0; index < 3; index += 1) {
+        dots.append(document.createElement("span"));
+      }
+      message.append(dots);
+      messages.append(message);
+      messages.scrollTop = messages.scrollHeight;
+      return message;
+    }
+
+    function findAnswer(question) {
+      const normalizedQuestion = normalizeText(question);
+      let bestMatch = null;
+      let bestScore = 0;
+
+      faqItems.forEach((item) => {
+        const score = item.keywords.reduce((total, keyword) => {
+          return total + (normalizedQuestion.includes(normalizeText(keyword)) ? 1 : 0);
+        }, 0);
+        if (score > bestScore) {
+          bestMatch = item;
+          bestScore = score;
+        }
+      });
+
+      return bestMatch
+        ? bestMatch.answer
+        : "Mình chưa tìm thấy câu trả lời phù hợp trong thông tin có sẵn. Bạn có thể hỏi về dịch vụ, giá gói, tài khoản hoặc liên hệ shoto@itnbk.edu.vn để được tư vấn thêm nhé.!";
+    }
+
+    function askQuestion(question) {
+      const trimmedQuestion = question.trim();
+      if (!trimmedQuestion || chatInput.disabled) return;
+      addMessage(trimmedQuestion, "user");
+      const answer = findAnswer(trimmedQuestion);
+      const thinkingMessage = addThinkingIndicator();
+      setPending(true);
+      window.setTimeout(() => {
+        thinkingMessage.remove();
+        addMessage(answer, "bot");
+        setPending(false);
+        chatInput.focus();
+      }, 900);
+    }
+
+    faqItems.forEach((item) => {
+      const button = document.createElement("button");
+      button.className = "faq-question";
+      button.type = "button";
+      button.textContent = item.question;
+      button.addEventListener("click", () => askQuestion(item.question));
+      faqList.append(button);
+    });
+
+    chatForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      askQuestion(chatInput.value);
+      chatInput.value = "";
+      chatInput.focus();
+    });
+  </script>
+</body>
+</html>

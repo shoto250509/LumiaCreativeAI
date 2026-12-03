@@ -199,11 +199,11 @@
       animation: float 5s ease-in-out infinite;
     }
     .floating-card.top { top: 6px; right: 0; }
-    .floating-card.bottom { bottom: 0; left: 0; animation-delay: -2.5s; }
+    .floating-card.bottom { bottom: 0; left: 0; animation-delay: -7.5s; }
     .floating-icon { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 12px; background: rgba(174, 143, 255, .16); color: #ddcaff; font-size: 1.15rem; }
     .floating-card strong { display: block; font-size: .8rem; }
     .floating-card small { color: var(--muted); font-size: .69rem; }
-    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
     .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; padding: 24px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .metric { text-align: center; }
     .metric strong { display: block; font-family: Manrope, sans-serif; font-size: 1.5rem; letter-spacing: -.04em; }
@@ -308,7 +308,13 @@
     .footer-links { display: flex; flex-wrap: wrap; gap: 28px; color: #c4c1d0; font-size: .8rem; }
     .footer-links a:hover { color: white; }
     .footer-bottom { display: flex; justify-content: space-between; gap: 15px; padding-top: 18px; border-top: 1px solid var(--line); color: #888697; font-size: .72rem; }
-    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+    .founders-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .founder-card { display: flex; align-items: center; gap: 16px; padding: 20px; border: 1px solid var(--line); border-radius: 17px; background: rgba(255,255,255,.025); transition: transform .25s ease, border-color .25s ease; }
+    .founder-card:hover { transform: translateY(-4px); border-color: rgba(200, 170, 255, .45); }
+    .founder-avatar { display: grid; width: 54px; height: 54px; flex: 0 0 auto; place-items: center; border: 1px solid rgba(255,255,255,.2); border-radius: 16px; background: linear-gradient(140deg, rgba(184,156,255,.28), rgba(237,155,214,.2) 70%, rgba(255,201,155,.2)); color: #eadbff; font-family: Manrope, sans-serif; font-size: 1.15rem; font-weight: 800; }
+    .founder-card h3 { margin: 0 0 3px; font-family: Manrope, sans-serif; font-size: .95rem; }
+    .founder-card p { margin: 0; color: var(--muted); font-size: .78rem; }
+    .reveal { opacity: 0; transform: translateY(70px); transition: opacity 1.2s ease, transform 1.2s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 960px) {
@@ -321,6 +327,7 @@
       .pricing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .price-card, .price-card:nth-child(4), .price-card:nth-child(5) { grid-column: auto; }
       .price-card:nth-child(5) { grid-column: 1 / -1; width: calc(50% - 9px); justify-self: center; }
+      .founders-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 720px) {
       .container { width: min(100% - 36px, var(--container)); }
@@ -385,6 +392,7 @@
       .quote-card { padding: 23px; }
       .footer-links { gap: 16px; }
       .footer-bottom { flex-direction: column; }
+      .founders-grid { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -405,7 +413,7 @@
         <a href="#lien-he">Liên hệ</a>
       </div>
       <div class="nav-actions">
-        <a class="nav-login" href="#bang-gia">Đăng nhập</a>
+        <a class="nav-login" href="index2.html">CHAT BOX</a>
         <a class="button" href="#lien-he">Bắt đầu miễn phí <span aria-hidden="true">↗</span></a>
         <button class="menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="nav-links">☰</button>
       </div>
@@ -607,6 +615,27 @@
       </div>
     </section>
   </main>
+
+  <section class="section" aria-labelledby="founders-heading">
+    <div class="container">
+      <div class="section-heading reveal">
+        <span class="eyebrow">Đội ngũ Lumia</span>
+        <h2 id="founders-heading">Những người <span class="gradient-text">đồng sáng lập.</span></h2>
+        <p>Chín mảnh ghép cùng chung tay kiến tạo nên Lumia Creative AI.</p>
+      </div>
+      <div class="founders-grid">
+        <article class="founder-card reveal"><span class="founder-avatar" aria-hidden="true">V</span><div><h3>Trần Vũ</h3><p>Thành viên đồng sáng lập</p></div></article>
+        <article class="founder-card reveal"><span class="founder-avatar" aria-hidden="true">L</span><div><h3>Linh Đinh</h3><p>Thành viên đồng sáng lập</p></div></article>
+        <article class="founder-card reveal"><span class="founder-avatar" aria-hidden="true">A</span><div><h3>Lan Anh</h3><p>Thành viên đồng sáng lập</p></div></article>
+        <article class="founder-card reveal"><span class="founder-avatar" aria-hidden="true">T</span><div><h3>Minh Thư</h3><p>Thành viên đồng sáng lập</p></div></article>
+        <article class="founder-card reveal"><span class="founder-avatar" aria-hidden="true">T</span><div><h3>Hoàng Thùy</h3><p>Thành viên đồng sáng lập</p></div></article>
+        <article class="founder-card reveal"><span class="founder-avatar" aria-hidden="true">Q</span><div><h3>Nhã Quỳnh</h3><p>Thành viên đồng sáng lập</p></div></article>
+        <article class="founder-card reveal"><span class="founder-avatar" aria-hidden="true">N</span><div><h3>Kim Ngân</h3><p>Thành viên đồng sáng lập</p></div></article>
+        <article class="founder-card reveal"><span class="founder-avatar" aria-hidden="true">L</span><div><h3>Mai Lâm</h3><p>Thành viên đồng sáng lập</p></div></article>
+        <article class="founder-card reveal"><span class="founder-avatar" aria-hidden="true">T</span><div><h3>Tuyến Nguyễn</h3><p>Thành viên đồng sáng lập</p></div></article>
+      </div>
+    </div>
+  </section>
 
   <footer class="footer">
     <div class="container">
