@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10101b">
+  <meta name="description" content="Lumia Creative AI giúp bạn biến ý tưởng thành hình ảnh, video, âm nhạc và thiết kế chuyên nghiệp bằng AI.">
+  <title>Lumia Creative AI - Ý tưởng thành tác phẩm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="icon" href="xata.svg">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #10101b;
+      --surface: #181824;
+      --surface-light: #20202e;
+      --text: #f7f5ff;
+      --muted: #a3a1b5;
+      --purple: #a78bfa;
+      --pink: #f0a3de;
+      --line: rgba(255, 255, 255, .1);
+      --gradient: linear-gradient(110deg, #a78bfa 3%, #e8a4df 55%, #ffc99b 100%);
+      --container: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    body::before {
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 76% 10%, rgba(119, 86, 196, .16), transparent 34%),
+        radial-gradient(ellipse at 5% 48%, rgba(131, 74, 143, .1), transparent 28%);
+      content: "";
+      pointer-events: none;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    img { display: block; max-width: 100%; }
+    .container { width: min(var(--container), calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #d3baff;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 20px; height: 1px; background: var(--purple); content: ""; }
+    .gradient-text {
+      color: transparent;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+    .section { padding: 104px 0; }
+    .section-heading { max-width: 640px; margin-bottom: 48px; }
+    .section-heading h2 {
+      margin: 14px 0;
+      font-family: Manrope, sans-serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      letter-spacing: -.055em;
+      line-height: 1.13;
+    }
+    .section-heading p { max-width: 540px; margin: 0; color: var(--muted); font-size: 1.04rem; }
+
+    .header {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .06);
+      background: rgba(16, 16, 27, .78);
+      backdrop-filter: blur(18px);
+    }
+    .nav { display: flex; min-height: 76px; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-family: Manrope, sans-serif; font-size: 1.12rem; font-weight: 800; letter-spacing: -.04em; }
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, .2);
+      border-radius: 12px;
+      background: linear-gradient(140deg, #b89cff, #ed9bd6 70%, #ffc99b);
+      color: #171320;
+      font-size: 1.1rem;
+      box-shadow: 0 5px 22px rgba(167, 139, 250, .25);
+    }
+    .nav-links { display: flex; align-items: center; gap: 30px; color: #c4c1d0; font-size: .88rem; }
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover { color: white; }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .nav-login { color: #d0cdda; font-size: .87rem; }
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 21px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      background: var(--gradient);
+      color: #171320;
+      font-size: .9rem;
+      font-weight: 700;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+      cursor: pointer;
+    }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(183, 142, 240, .24); }
+    .button-quiet { border-color: var(--line); background: rgba(255, 255, 255, .04); color: var(--text); }
+    .button-quiet:hover { border-color: rgba(255, 255, 255, .28); box-shadow: none; }
+    .menu-toggle { display: none; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 11px; background: transparent; color: white; cursor: pointer; }
+
+    .hero { position: relative; padding: 82px 0 74px; }
+    .hero-grid { display: grid; min-height: 550px; grid-template-columns: 1fr 1.03fr; align-items: center; gap: 52px; }
+    .hero-copy { position: relative; z-index: 2; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border: 1px solid rgba(215, 191, 255, .19);
+      border-radius: 100px;
+      background: rgba(167, 139, 250, .08);
+      color: #dbcaff;
+      font-size: .78rem;
+    }
+    .sparkle { color: #edbbff; }
+    h1 {
+      max-width: 620px;
+      margin: 23px 0 18px;
+      font-family: Manrope, sans-serif;
+      font-size: clamp(3rem, 6vw, 5.25rem);
+      font-weight: 800;
+      letter-spacing: -.075em;
+      line-height: 1.03;
+    }
+    .hero-copy > p { max-width: 490px; margin: 0; color: #b6b3c5; font-size: 1.08rem; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .trust-row { display: flex; align-items: center; gap: 13px; margin-top: 38px; color: var(--muted); font-size: .8rem; }
+    .avatars { display: flex; padding-left: 4px; }
+    .avatars img { width: 30px; height: 30px; margin-left: -5px; border: 2px solid var(--bg); border-radius: 50%; object-fit: cover; }
+    .trust-stars { color: #ffcd80; letter-spacing: .08em; }
+
+    .hero-art { position: relative; min-height: 480px; isolation: isolate; }
+    .hero-glow {
+      position: absolute;
+      z-index: -1;
+      top: 8%;
+      right: 3%;
+      width: 75%;
+      height: 76%;
+      border-radius: 50%;
+      background: linear-gradient(130deg, rgba(158, 111, 240, .3), rgba(233, 137, 200, .2));
+      filter: blur(70px);
+    }
+    .hero-image {
+      position: absolute;
+      inset: 26px 28px 30px 48px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .2);
+      border-radius: 28px;
+      background: #282235;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, .45);
+      transform: rotate(2deg);
+    }
+    .hero-image::after { position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgba(13, 11, 19, .8)); content: ""; }
+    .hero-image img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .image-caption { position: absolute; z-index: 1; right: 24px; bottom: 20px; left: 24px; display: flex; align-items: end; justify-content: space-between; }
+    .image-caption small { color: #e4ddec; font-size: .72rem; }
+    .image-caption strong { display: block; font-family: Manrope, sans-serif; font-size: 1.1rem; }
+    .image-caption span { padding: 6px 10px; border: 1px solid rgba(255,255,255,.25); border-radius: 100px; background: rgba(20, 17, 26, .5); font-size: .7rem; }
+    .floating-card {
+      position: absolute;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 15px;
+      border: 1px solid rgba(255, 255, 255, .15);
+      border-radius: 15px;
+      background: rgba(29, 27, 40, .9);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, .25);
+      backdrop-filter: blur(12px);
+      animation: float 5s ease-in-out infinite;
+    }
+    .floating-card.top { top: 6px; right: 0; }
+    .floating-card.bottom { bottom: 0; left: 0; animation-delay: -2.5s; }
+    .floating-icon { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 12px; background: rgba(174, 143, 255, .16); color: #ddcaff; font-size: 1.15rem; }
+    .floating-card strong { display: block; font-size: .8rem; }
+    .floating-card small { color: var(--muted); font-size: .69rem; }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; padding: 24px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .metric { text-align: center; }
+    .metric strong { display: block; font-family: Manrope, sans-serif; font-size: 1.5rem; letter-spacing: -.04em; }
+    .metric span { color: var(--muted); font-size: .78rem; }
+
+    .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .service-card {
+      position: relative;
+      min-height: 290px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--surface);
+      transition: border-color .25s ease, transform .25s ease;
+    }
+    .service-card:hover { transform: translateY(-5px); border-color: rgba(200, 170, 255, .45); }
+    .service-image { height: 140px; overflow: hidden; }
+    .service-image img { width: 100%; height: 100%; object-fit: cover; opacity: .8; transition: transform .5s ease, opacity .3s ease; }
+    .service-card:hover .service-image img { transform: scale(1.07); opacity: 1; }
+    .service-content { padding: 18px; }
+    .service-icon { display: grid; width: 36px; height: 36px; margin-top: -37px; margin-bottom: 14px; place-items: center; border: 1px solid rgba(255,255,255,.17); border-radius: 11px; background: #242130; color: #e5ceff; font-size: 1rem; }
+    .service-content h3 { margin: 0 0 7px; font-family: Manrope, sans-serif; font-size: 1rem; }
+    .service-content p { margin: 0; color: var(--muted); font-size: .82rem; line-height: 1.55; }
+    .service-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 15px; color: #d5beff; font-size: .78rem; font-weight: 700; }
+
+    .showcase { padding-top: 50px; }
+    .showcase-panel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 48px;
+      padding: 48px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: linear-gradient(120deg, #1d1b2b, #201b29 65%, #2a1f2c);
+    }
+    .showcase-copy h2 { margin: 13px 0; font-family: Manrope, sans-serif; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.06em; line-height: 1.13; }
+    .showcase-copy p { margin: 0; color: var(--muted); }
+    .check-list { display: grid; gap: 13px; margin: 25px 0 28px; padding: 0; list-style: none; color: #dedbe8; font-size: .9rem; }
+    .check-list li { display: flex; align-items: center; gap: 10px; }
+    .check { display: grid; width: 20px; height: 20px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: rgba(181, 154, 255, .16); color: #d9c5ff; font-size: .72rem; }
+    .showcase-visual { position: relative; min-height: 330px; }
+    .showcase-visual > img { position: absolute; inset: 0 0 0 38px; width: calc(100% - 38px); height: 100%; border: 1px solid rgba(255,255,255,.15); border-radius: 18px; object-fit: cover; }
+    .prompt-card { position: absolute; right: 12px; bottom: 19px; width: min(250px, 75%); padding: 15px; border: 1px solid rgba(255,255,255,.18); border-radius: 14px; background: rgba(20, 19, 30, .91); box-shadow: 0 16px 40px rgba(0,0,0,.3); }
+    .prompt-card small { color: #c2b2e8; font-size: .68rem; }
+    .prompt-card p { margin: 6px 0 10px; color: #e5e0ed; font-size: .75rem; line-height: 1.5; }
+    .prompt-progress { height: 4px; overflow: hidden; border-radius: 5px; background: #383342; }
+    .prompt-progress span { display: block; width: 78%; height: 100%; border-radius: inherit; background: var(--gradient); }
+
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .step { padding: 24px; border: 1px solid var(--line); border-radius: 17px; background: rgba(255,255,255,.025); }
+    .step-number { color: #c1a8ff; font-family: Manrope, sans-serif; font-size: .78rem; font-weight: 800; letter-spacing: .12em; }
+    .step h3 { margin: 15px 0 8px; font-family: Manrope, sans-serif; font-size: 1.05rem; }
+    .step p { margin: 0; color: var(--muted); font-size: .86rem; }
+
+    .pricing { background: linear-gradient(180deg, transparent, rgba(145, 105, 193, .055), transparent); }
+    .pricing .section-heading { margin-inline: auto; text-align: center; }
+    .pricing .section-heading p { margin-inline: auto; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: stretch; gap: 18px; }
+    .price-card { position: relative; grid-column: span 2; padding: 27px; border: 1px solid var(--line); border-radius: 19px; background: rgba(25, 24, 37, .88); }
+    .price-card:nth-child(4) { grid-column: 2 / span 2; }
+    .price-card:nth-child(5) { grid-column: 4 / span 2; }
+    .price-card.featured { border-color: rgba(192, 160, 255, .65); background: linear-gradient(145deg, rgba(53, 42, 71, .86), rgba(28, 26, 40, .95) 55%); box-shadow: 0 15px 60px rgba(110, 75, 156, .15); }
+    .popular { position: absolute; top: 16px; right: 16px; padding: 5px 9px; border-radius: 100px; background: rgba(202, 174, 255, .15); color: #e0ccff; font-size: .65rem; font-weight: 700; }
+    .price-name { color: #e4d6ff; font-size: .82rem; font-weight: 700; }
+    .price-card h3 { margin: 9px 0 4px; font-family: Manrope, sans-serif; font-size: 1.45rem; }
+    .price-description { min-height: 44px; margin: 0; color: var(--muted); font-size: .8rem; }
+    .price { margin: 21px 0; font-family: Manrope, sans-serif; font-size: 2.25rem; font-weight: 800; letter-spacing: -.06em; }
+    .price small { color: var(--muted); font-family: "DM Sans", sans-serif; font-size: .78rem; font-weight: 400; letter-spacing: 0; }
+    .price-card .button { width: 100%; }
+    .feature-list { display: grid; gap: 12px; margin: 22px 0 0; padding: 20px 0 0; border-top: 1px solid var(--line); list-style: none; color: #c6c3d1; font-size: .82rem; }
+    .feature-list li { display: flex; gap: 9px; }
+    .feature-list li::before { color: #cfb8ff; content: "✓"; font-weight: 700; }
+    .pricing-note { margin: 24px 0 0; color: var(--muted); font-size: .78rem; text-align: center; }
+
+    .testimonial { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 60px; }
+    .testimonial-heading h2 { margin: 14px 0; font-family: Manrope, sans-serif; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.06em; line-height: 1.15; }
+    .testimonial-heading p { color: var(--muted); }
+    .quote-card { padding: 32px; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(140deg, rgba(255,255,255,.055), rgba(255,255,255,.015)); }
+    .quote-stars { color: #ffcf83; letter-spacing: .12em; }
+    .quote-card blockquote { margin: 18px 0 24px; font-family: Manrope, sans-serif; font-size: clamp(1.1rem, 2.2vw, 1.5rem); font-weight: 500; letter-spacing: -.025em; line-height: 1.5; }
+    .quote-person { display: flex; align-items: center; gap: 12px; }
+    .quote-person img { width: 43px; height: 43px; border-radius: 50%; object-fit: cover; }
+    .quote-person strong { display: block; font-size: .83rem; }
+    .quote-person span { color: var(--muted); font-size: .73rem; }
+
+    .cta { padding: 30px 0 100px; }
+    .cta-panel { position: relative; padding: 58px 25px; overflow: hidden; border: 1px solid rgba(255,255,255,.18); border-radius: 23px; background: radial-gradient(ellipse at 50% 120%, rgba(219, 145, 214, .34), transparent 55%), linear-gradient(115deg, #32294a, #3a2841 55%, #443046); text-align: center; }
+    .cta-panel::before, .cta-panel::after { position: absolute; width: 230px; height: 230px; border: 1px solid rgba(255,255,255,.1); border-radius: 50%; content: ""; }
+    .cta-panel::before { top: -150px; left: 8%; }
+    .cta-panel::after { right: 8%; bottom: -180px; width: 290px; height: 290px; }
+    .cta-panel > * { position: relative; z-index: 1; }
+    .cta-panel h2 { max-width: 650px; margin: 12px auto; font-family: Manrope, sans-serif; font-size: clamp(2rem, 4.5vw, 3.5rem); letter-spacing: -.06em; line-height: 1.1; }
+    .cta-panel p { margin: 0 auto 24px; color: #e0d5e4; }
+    .cta-panel .button { background: #f8f2ff; }
+
+    .footer { padding: 30px 0 25px; border-top: 1px solid var(--line); }
+    .footer-top { display: flex; align-items: start; justify-content: space-between; gap: 30px; padding-bottom: 27px; }
+    .footer-about { max-width: 310px; }
+    .footer-about p { color: var(--muted); font-size: .8rem; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 28px; color: #c4c1d0; font-size: .8rem; }
+    .footer-links a:hover { color: white; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 15px; padding-top: 18px; border-top: 1px solid var(--line); color: #888697; font-size: .72rem; }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 960px) {
+      .nav-links { gap: 17px; }
+      .hero-grid { gap: 24px; }
+      .hero-art { min-height: 420px; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .showcase-panel { gap: 30px; padding: 34px; }
+      .testimonial { gap: 32px; }
+      .pricing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .price-card, .price-card:nth-child(4), .price-card:nth-child(5) { grid-column: auto; }
+      .price-card:nth-child(5) { grid-column: 1 / -1; width: calc(50% - 9px); justify-self: center; }
+    }
+    @media (max-width: 720px) {
+      .container { width: min(100% - 36px, var(--container)); }
+      .nav { min-height: 68px; }
+      .menu-toggle { display: grid; place-items: center; }
+      .nav-links {
+        position: absolute;
+        top: 68px;
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 9px 18px 16px;
+        border-bottom: 1px solid var(--line);
+        background: rgba(16,16,27,.98);
+      }
+      .nav-links.open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 11px 0; }
+      .nav-login { display: none; }
+      .nav-actions .button { min-height: 41px; padding-inline: 13px; font-size: .8rem; }
+      .hero { padding: 55px 0 48px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+      .hero-copy { text-align: center; }
+      .hero-copy > p { margin-inline: auto; }
+      .hero-buttons, .trust-row { justify-content: center; }
+      .hero-art { width: min(100%, 520px); min-height: 400px; margin: 0 auto; }
+      .hero-image { inset: 20px 20px 24px 35px; }
+      .metrics { grid-template-columns: repeat(2, 1fr); row-gap: 22px; }
+      .section { padding: 75px 0; }
+      .section-heading { margin-bottom: 32px; }
+      .showcase { padding-top: 8px; }
+      .showcase-panel { grid-template-columns: 1fr; padding: 27px; }
+      .showcase-visual { min-height: 280px; }
+      .steps { grid-template-columns: 1fr; }
+      .pricing-grid { max-width: 480px; grid-template-columns: 1fr; margin-inline: auto; }
+      .price-card:nth-child(5) { grid-column: auto; width: auto; }
+      .testimonial { grid-template-columns: 1fr; }
+      .cta { padding-bottom: 72px; }
+      .footer-top { flex-direction: column; }
+    }
+    @media (max-width: 480px) {
+      .container { width: calc(100% - 30px); }
+      .brand { font-size: 1rem; }
+      .brand-mark { width: 31px; height: 31px; }
+      .nav-actions { gap: 8px; }
+      .hero h1 { font-size: clamp(2.7rem, 14vw, 4rem); }
+      .hero-copy > p { font-size: .97rem; }
+      .hero-art { min-height: 335px; }
+      .floating-card { gap: 8px; padding: 10px; }
+      .floating-card.top { right: -2px; }
+      .floating-icon { width: 32px; height: 32px; }
+      .floating-card strong { font-size: .72rem; }
+      .floating-card small { font-size: .62rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: auto; }
+      .service-image { height: 170px; }
+      .metrics { gap: 14px 8px; }
+      .metric strong { font-size: 1.3rem; }
+      .showcase-panel { padding: 23px 18px; }
+      .showcase-visual { min-height: 230px; }
+      .quote-card { padding: 23px; }
+      .footer-links { gap: 16px; }
+      .footer-bottom { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <nav class="nav container" aria-label="Điều hướng chính">
+      <a class="brand" href="#home" aria-label="Lumia Creative AI - Trang chủ">
+        <span class="brand-mark">✳</span><span>Lumia<span class="gradient-text">.</span></span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="#dich-vu">Dịch vụ</a>
+        <a href="#cach-hoat-dong">Cách hoạt động</a>
+        <a href="#bang-gia">Bảng giá</a>
+        <a href="#lien-he">Liên hệ</a>
+      </div>
+      <div class="nav-actions">
+        <a class="nav-login" href="#bang-gia">Đăng nhập</a>
+        <a class="button" href="#lien-he">Bắt đầu miễn phí <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="hero-badge"><span class="sparkle">✦</span> Sáng tạo không giới hạn cùng AI</span>
+            <h1>Ý tưởng của bạn.<br><span class="gradient-text">Thế giới của bạn.</span></h1>
+            <p>Từ một ý tưởng nhỏ đến hình ảnh, video và âm nhạc chuyên nghiệp — sáng tạo mọi điều bạn tưởng tượng với sức mạnh AI.</p>
+            <div class="hero-buttons">
+              <a class="button" href="#dich-vu">Khám phá dịch vụ <span aria-hidden="true">→</span></a>
+              <a class="button button-quiet" href="#cach-hoat-dong"><span aria-hidden="true">▷</span> Xem cách hoạt động</a>
+            </div>
+            <div class="trust-row">
+              <div class="avatars" aria-hidden="true">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=80&q=80" alt="">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=80&q=80" alt="">
+                <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=80&q=80" alt="">
+              </div>
+              <div><span class="trust-stars">★★★★★</span><br><span>Được tin dùng bởi nhà sáng tạo Việt</span></div>
+            </div>
+          </div>
+          <div class="hero-art" aria-label="Tác phẩm nghệ thuật được tạo bằng AI">
+            <div class="hero-glow"></div>
+            <div class="hero-image">
+              <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1100&q=88" alt="Bầu trời vũ trụ đầy màu sắc và những đám mây huyền ảo">
+              <div class="image-caption">
+                <div><small>Được tạo với Lumia AI</small><strong>Giấc mơ giữa ngân hà</strong></div>
+                <span>✦ Hình ảnh AI</span>
+              </div>
+            </div>
+            <div class="floating-card top">
+              <span class="floating-icon">♫</span><div><strong>Âm nhạc của riêng bạn</strong><small>Hoàn thành trong vài giây</small></div>
+            </div>
+            <div class="floating-card bottom">
+              <span class="floating-icon">✧</span><div><strong>Đang sáng tạo...</strong><small>Biến ý tưởng thành tác phẩm</small></div>
+            </div>
+          </div>
+        </div>
+        <div class="metrics" aria-label="Lumia Creative AI qua những con số">
+          <div class="metric"><strong class="gradient-text">10+</strong><span>Công cụ sáng tạo AI</span></div>
+          <div class="metric"><strong class="gradient-text">5 phút</strong><span>Từ ý tưởng đến sản phẩm</span></div>
+          <div class="metric"><strong class="gradient-text">24/7</strong><span>Luôn sẵn sàng sáng tạo</span></div>
+          <div class="metric"><strong class="gradient-text">∞</strong><span>Khả năng của trí tưởng tượng</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="dich-vu">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Không gian sáng tạo</span>
+          <h2>Một nền tảng.<br><span class="gradient-text">Mọi ý tưởng của bạn.</span></h2>
+          <p>Bộ công cụ AI đa năng giúp bạn tạo ra nội dung ấn tượng — dù bạn là ai, đang làm gì.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div class="service-image"><img src="https://images.unsplash.com/photo-1547891654-e66ed7ebb968?auto=format&fit=crop&w=700&q=80" alt="Không gian sáng tạo nghệ thuật và màu sắc" loading="lazy"></div>
+            <div class="service-content"><span class="service-icon">✧</span><h3>Ảnh & thiết kế</h3><p>Tạo ảnh từ mô tả, chỉnh sửa hình ảnh và thiết kế ấn tượng chỉ với vài dòng chữ.</p><a class="service-link" href="#lien-he">Khám phá <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-image"><img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=700&q=80" alt="Máy quay phim trong rạp chiếu" loading="lazy"></div>
+            <div class="service-content"><span class="service-icon">▷</span><h3>Video & phim</h3><p>Sản xuất video ngắn, phim quảng cáo, hoạt hình và nội dung marketing.</p><a class="service-link" href="#lien-he">Khám phá <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-image"><img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=700&q=80" alt="Thiết bị thu âm và sáng tác âm nhạc" loading="lazy"></div>
+            <div class="service-content"><span class="service-icon">♫</span><h3>Âm nhạc & âm thanh</h3><p>Sáng tác nhạc nền, tạo giai điệu và giọng đọc phù hợp với từng dự án.</p><a class="service-link" href="#lien-he">Khám phá <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-image"><img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=700&q=80" alt="Sổ tay ghi chép ý tưởng sáng tạo" loading="lazy"></div>
+            <div class="service-content"><span class="service-icon">✎</span><h3>Kịch bản & nội dung</h3><p>Phát triển kịch bản, ý tưởng chiến dịch, slide và nội dung giáo dục.</p><a class="service-link" href="#lien-he">Khám phá <span aria-hidden="true">→</span></a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="showcase container" aria-label="Dịch vụ sáng tạo theo yêu cầu">
+      <div class="showcase-panel reveal">
+        <div class="showcase-copy">
+          <span class="eyebrow">Dành cho doanh nghiệp</span>
+          <h2>Nội dung thương hiệu.<br><span class="gradient-text">Tạo khác biệt.</span></h2>
+          <p>Để đội ngũ Lumia đồng hành cùng bạn từ ý tưởng đến sản phẩm hoàn thiện — chuyên nghiệp, nhất quán và đúng dấu ấn thương hiệu.</p>
+          <ul class="check-list">
+            <li><span class="check">✓</span> Chiến dịch hình ảnh và video quảng cáo</li>
+            <li><span class="check">✓</span> Ảnh sản phẩm, nội dung mạng xã hội</li>
+            <li><span class="check">✓</span> Hợp tác linh hoạt theo dự án</li>
+          </ul>
+          <a class="button" href="#lien-he">Trao đổi dự án <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="showcase-visual">
+          <img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=900&q=85" alt="Tác phẩm sắp đặt ánh sáng nghệ thuật trong không gian triển lãm" loading="lazy">
+          <div class="prompt-card">
+            <small>✦ LUMIA AI STUDIO</small>
+            <p>“Một chiến dịch hình ảnh giàu cảm xúc, mang tinh thần hiện đại và màu sắc riêng của thương hiệu.”</p>
+            <div class="prompt-progress"><span></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cach-hoat-dong">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Bắt đầu thật dễ dàng</span>
+          <h2>Ý tưởng hay, <span class="gradient-text">chẳng cần chờ lâu.</span></h2>
+          <p>Không cần kinh nghiệm thiết kế hay sản xuất. Chỉ cần bắt đầu với điều bạn muốn tạo ra.</p>
+        </div>
+        <div class="steps">
+          <article class="step reveal"><span class="step-number">BƯỚC 01</span><h3>Chia sẻ ý tưởng</h3><p>Mô tả điều bạn muốn tạo — một hình ảnh, video, giai điệu hay dự án lớn.</p></article>
+          <article class="step reveal"><span class="step-number">BƯỚC 02</span><h3>Chọn cách sáng tạo</h3><p>Dùng công cụ AI tự làm hoặc để đội ngũ sáng tạo của Lumia hỗ trợ bạn.</p></article>
+          <article class="step reveal"><span class="step-number">BƯỚC 03</span><h3>Hoàn thiện tác phẩm</h3><p>Tinh chỉnh, tải về và chia sẻ sản phẩm của bạn với cả thế giới.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pricing" id="bang-gia">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Gói dịch vụ linh hoạt</span>
+          <h2>Chọn gói phù hợp <span class="gradient-text">với ý tưởng của bạn.</span></h2>
+          <p>Năm lựa chọn dành cho cá nhân, doanh nghiệp, giáo dục và ngành điện ảnh.</p>
+        </div>
+        <div class="pricing-grid">
+          <article class="price-card reveal">
+            <span class="price-name">DÀNH CHO NGƯỜI MỚI</span>
+            <h3>Cơ bản</h3>
+            <p class="price-description">Bắt đầu khám phá các công cụ sáng tạo AI.</p>
+            <div class="price">0đ <small>/ mãi mãi</small></div>
+            <a class="button button-quiet" href="#lien-he">Bắt đầu miễn phí</a>
+            <ul class="feature-list"><li>Lượt tạo nội dung cơ bản</li><li>Thử nghiệm công cụ ảnh AI</li><li>Lưu dự án cá nhân</li></ul>
+          </article>
+          <article class="price-card featured reveal">
+            <span class="popular">ĐƯỢC YÊU THÍCH</span>
+            <span class="price-name">DÀNH CHO NHÀ SÁNG TẠO</span>
+            <h3>Cá nhân</h3>
+            <p class="price-description">Thêm sức mạnh cho các dự án sáng tạo mỗi ngày.</p>
+            <div class="price">399.000đ <small>/ tháng</small></div>
+            <a class="button" href="#lien-he">Chọn gói Cá nhân <span aria-hidden="true">→</span></a>
+            <ul class="feature-list"><li>Nhiều lượt tạo nội dung hơn</li><li>Công cụ ảnh, video và âm nhạc</li><li>Tải sản phẩm chất lượng cao</li><li>Ưu tiên xử lý nội dung</li></ul>
+          </article>
+          <article class="price-card reveal">
+            <span class="price-name">DÀNH CHO ĐỘI NHÓM & THƯƠNG HIỆU</span>
+            <h3>Doanh nghiệp</h3>
+            <p class="price-description">Giải pháp sáng tạo linh hoạt cho thương hiệu và đội ngũ.</p>
+            <div class="price">3.000.000đ <small>/ tháng</small></div>
+            <a class="button button-quiet" href="#lien-he">Tư vấn doanh nghiệp</a>
+            <ul class="feature-list"><li>Thiết kế quảng cáo và hình ảnh sản phẩm</li><li>Video marketing theo yêu cầu</li><li>Hợp tác theo dự án hoặc định kỳ</li></ul>
+          </article>
+          <article class="price-card reveal">
+            <span class="price-name">DÀNH CHO TRƯỜNG HỌC</span>
+            <h3>Giáo dục</h3>
+            <p class="price-description">Tạo học liệu trực quan và nội dung bài giảng sinh động.</p>
+            <div class="price">299.000đ <small>/ tháng</small></div>
+            <a class="button button-quiet" href="#lien-he">Tư vấn giáo dục</a>
+            <ul class="feature-list"><li>Tạo slide và video bài giảng</li><li>Hình ảnh minh họa cho bài học</li><li>Gói phù hợp cho lớp học và nhà trường</li></ul>
+          </article>
+          <article class="price-card reveal">
+            <span class="price-name">DÀNH CHO NHÀ LÀM PHIM</span>
+            <h3>Điện ảnh</h3>
+            <p class="price-description">Phát triển ý tưởng và sản xuất nội dung phim bằng AI.</p>
+            <div class="price">5.000.000đ <small>/ tháng</small></div>
+            <a class="button button-quiet" href="#lien-he">Trao đổi dự án phim</a>
+            <ul class="feature-list"><li>Hỗ trợ kịch bản và phát triển nhân vật</li><li>Tạo hình ảnh, phim và hoạt hình</li><li>Đồng hành theo nhu cầu sản xuất</li></ul>
+          </article>
+        </div>
+        <p class="pricing-note">Giá tham khảo, có thể điều chỉnh theo nhu cầu và phạm vi dự án. Liên hệ để nhận tư vấn chi tiết.</p>
+      </div>
+    </section>
+
+    <!-- <section class="section">
+      <div class="container testimonial">
+        <div class="testimonial-heading reveal">
+          <span class="eyebrow">Câu chuyện khách hàng</span>
+          <h2>Thêm thời gian cho <span class="gradient-text">điều sáng tạo nhất.</span></h2>
+          <p>Công cụ tốt giúp bạn làm nhanh hơn. Cảm hứng tốt giúp bạn đi xa hơn.</p>
+        </div>
+        <div class="quote-card reveal">
+          <div class="quote-stars" aria-label="5 trên 5 sao">★★★★★</div>
+          <blockquote>“Lumia giúp team mình thử nghiệm ý tưởng hình ảnh nhanh hơn rất nhiều. Từ bản nháp đầu tiên đến nội dung hoàn chỉnh, mọi thứ đều sáng tạo và dễ phối hợp.”</blockquote>
+          <div class="quote-person">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Chân dung khách hàng" loading="lazy">
+            <div><strong>Minh Anh</strong><span>Creative Lead, thương hiệu bán lẻ</span></div>
+          </div>
+        </div>
+      </div>
+    </section> -->
+
+    <section class="cta container" id="lien-he">
+      <div class="cta-panel reveal">
+        <span class="eyebrow">Tác phẩm tiếp theo bắt đầu từ đây</span>
+        <h2>Điều bạn tưởng tượng, <span class="gradient-text">chúng ta cùng tạo.</span></h2>
+        <p>Cho ý tưởng của bạn một nơi để bắt đầu.</p>
+        <a class="button" href="mailto:shoto@itnbk.edu.vn?subject=T%C6%B0%20v%E1%BA%A5n%20d%E1%BB%8Bch%20v%E1%BB%A5%20lumia">Kết nối với Lumia <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-about">
+          <a class="brand" href="#home"><span class="brand-mark">✳</span><span>Lumia<span class="gradient-text">.</span></span></a>
+          <p>Nền tảng sáng tạo AI giúp biến ý tưởng thành hình ảnh, video, âm nhạc và nhiều điều hơn thế.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#dich-vu">Dịch vụ</a><a href="#cach-hoat-dong">Cách hoạt động</a><a href="#bang-gia">Bảng giá</a><a href="mailto:shoto@itnbk.edu.vn">shoto@itnbk.edu.vn</a>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Lumia Creative AI. Mọi quyền được bảo lưu.</span><span>Sáng tạo với một chút phép màu ✦</span></div>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Đóng menu" : "Mở menu");
+      menuButton.textContent = isOpen ? "×" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Mở menu");
+        menuButton.textContent = "☰";
+      });
+    });
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
+  </script>
+</body>
+</html>
